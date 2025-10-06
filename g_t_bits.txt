@@ -1,4 +1,28 @@
 уствновка группового бита
-sudo chmod g+s <имя файла или папкиЮ
-установка стики-бита
+sudo chmod g+s <имя файла или папкиo
+установка группового (g) бита для файла позволяет выполнить файл от имени группы 
+установка группового бита для  папки устанавливает режим наследования группы для всех обьекто, созданных внутри этой папки 
+права доступа:
+stat TEST_gf
+2775/rwxrwsr-x
+sudo chown : gr1 TEST_GF
+mkdir TEST_GF/FOLD1
+stat TEST_GF/FOLD1
+2775/rwxrwsr-x
+для файла наследуется только группа:
+touch TEST_GF/file1.txt
+stat TEST_GF/file1.txt
+0664/-rw-rw-r-- Vid:(1000/student) Gid: (1006/gr1) 
+
+установка стики-бита (sticky-bit) 
 sudo chmod o+t <имя папки>
+t-бит устанавливается для защиты файла в папке от удаления пользователями не являющимися владельцами файла 
+sudo chmod o+t TEST_SB
+sudo chmod g+s TEST_SB
+sudo chmod :gr1 TEST_SB
+touch TEST_SB/test_sb3.txt 
+
+для пользователя us1 из группы gr1  разрешено редктирование файла test_sb3.txt
+попытка удаления предотвращается
+rm TEST_SB/test_sb3.txt
+rm cannot remove 'TEST_SB/test_sb3.txt operation not permitted
